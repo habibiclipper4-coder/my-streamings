@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>My Streaming</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(180deg, #000, #001a00);
+  color: white;
+}
+
+/* BANNER */
+.banner {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+}
+
+.banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(60%);
+}
+
+.banner::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, #000, transparent);
+}
+
+.banner-overlay {
+  position: absolute;
+  bottom: 20px;
+  left: 30px;
+}
+
+.banner-overlay h1 {
+  color: #00ff88;
+}
+
+/* PLAYLIST */
+.playlist-container {
+  padding: 20px;
+}
+
+.playlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.playlist {
+  cursor: pointer;
+}
+
+.playlist.active {
+  box-shadow: 0 0 15px #00ff88;
+}
+
+.playlist img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* EPISODE */
+.episode-section {
+  display: none;
+  padding: 20px;
+}
+
+.episode {
+  display: flex;
+  margin-bottom: 15px;
+  cursor: pointer;
+  background: #111;
+  border-radius: 10px;
+}
+
+.episode img {
+  width: 260px;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: black;
+}
+
+.episode-info {
+  padding: 10px;
+}
+
+/* PLAYER */
+.player {
+  display: none;
+  text-align: center;
+}
+
+iframe {
+  width: 80%;
+  height: 450px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BANNER -->
+<div class="banner">
+  <img src="banner.jpg">
+  <div class="banner-overlay">
+    <h1>SHE HULK SERIES</h1>
+  </div>
+</div>
+
+<!-- PLAYLIST -->
+<div class="playlist-container">
+  <h2>📂 Playlist</h2>
+
+  <div class="playlist-grid">
+
+    <!-- PLAYLIST 1 -->
+    <div class="playlist" onclick="openPlaylist(event, 'anime')">
+      <img src="playlist1.jpg">
+      <div>Kagura The She Hulk</div>
+    </div>
+
+    <!-- PLAYLIST 2 -->
+    <div class="playlist" onclick="openPlaylist(event, 'season2')">
+      <img src="playlist2.jpg">
+      <div>SHE HULK (beta)</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PLAYLIST 1 (2 EPISODE) -->
+<div id="anime" class="episode-section">
+  <h2>🎬 STREAMING</h2>
+
+  <div class="episode" onclick="playVideo('1CFSu_c68n6EJgrDj8zAQepMRTC4uKf53')">
+    <img src="thumb1.jpg">
+    <div class="episode-info">
+      <b>Episode 1</b><br> Pilot
+    </div>
+  </div>
+
+  <div class="episode" onclick="playVideo('2DEF456xyz')">
+    <img src="thumb2.jpg">
+    <div class="episode-info">
+      <b>Episode 2</b><br> Why must girl?!
+    </div>
+  </div>
+
+</div>
+
+<!-- PLAYLIST 2 (9 EPISODE) -->
+<div id="season2" class="episode-section">
+  <h2>🎬 STREAMING</h2>
+
+  <div class="episode" onclick="playVideo('1wOrJnQyd--Fiv1MbNZN04M8kWa3rfxfW')">
+    <img src="thumb12.jpg">
+    <div class="episode-info"><b>Episode 1</b><br>A girl Rampage</div>
+  </div>
+
+  <div class="episode" onclick="playVideo('1U5SalId3ChwDVMeZXVlGHS8TULkuYM88')">
+    <img src="thumb22.jpg">
+    <div class="episode-info"><b>Episode 2</b><br>Not Again!</div>
+  </div>
+
+  <div class="episode" onclick="playVideo('19OpFTcf6TyG-0RKxslvgOHmXcEBuNFpq')">
+    <img src="thumb32.jpg">
+    <div class="episode-info"><b>Episode 3</b><br>One by One</div>
+  </div>
+
+  <div class="episode" onclick="playVideo('1Y1RmTZ_WZ4tvb5eweorEnDV7BWhSf2Vk')">
+    <img src="thumb42.jpg">
+    <div class="episode-info"><b>Episode 4</b><br>New Victim</div>
+  </div>
+
+  <div class="episode" onclick="playVideo('1TeyuOO1Ml9NoLsj9L-iMjXcmuW5CAT_L')">
+    <img src="thumb52.jpg">
+    <div class="episode-info"><b>Episode 5</b><br>Rampage Again</div>
+  </div>
+
+  <div class="episode" onclick="playVideo('1uMCfAmJoxgx9e-aGVypfgVPAHvuH9cej')">
+    <img src="thumb62.jpg">
+    <div class="episode-info"><b>Episode 6</b><br>You Must Transform!</div>
+  </div>
+
+  <div class="episode" onclick="playVideo('1rpxApPptul6tFZX7o_jmUM8cCTTPR-RY')">
+    <img src="thumb72.jpg">
+    <div class="episode-info"><b>Episode 7</b><br>More She Hulk</div>
+  </div>
+
+  <div class="episode" onclick="playVideo('1csvwbzz0IQdPHQeuLqLA37tuZoxZY7O7')">
+    <img src="thumb82.jpg">
+    <div class="episode-info"><b>Episode 8</b><br>Flashback</div>
+  </div>
+
+  <div class="episode" onclick="playVideo('1-qIfqUUVaaoHQ1CUG8nyIN9g_fHUtf7J')">
+    <img src="thumb92.jpg">
+    <div class="episode-info"><b>Episode 9</b><br>New She Hulk</div>
+  </div>
+
+</div>
+
+<!-- PLAYER -->
+<div class="player" id="playerSection">
+  <iframe id="player" src="" allow="autoplay"></iframe>
+</div>
+
+<script>
+function openPlaylist(event, id) {
+  const section = document.getElementById(id);
+
+  if (section.style.display === "block") {
+    section.style.display = "none";
+    event.currentTarget.classList.remove("active");
+    return;
+  }
+
+  document.querySelectorAll('.episode-section')
+    .forEach(el => el.style.display = 'none');
+
+  document.querySelectorAll('.playlist')
+    .forEach(el => el.classList.remove('active'));
+
+  section.style.display = "block";
+  event.currentTarget.classList.add("active");
+
+  window.scrollTo({
+    top: section.offsetTop,
+    behavior: "smooth"
+  });
+}
+
+function playVideo(id) {
+  const playerSection = document.getElementById("playerSection");
+
+  playerSection.style.display = "block";
+
+  document.getElementById("player").src =
+    "https://drive.google.com/file/d/" + id + "/preview?autoplay=1";
+
+  // 🔥 AUTO SCROLL KE VIDEO
+  playerSection.scrollIntoView({
+    behavior: "smooth"
+  });
+}
+</script>
+</script>
+
+</body>
+</html>
